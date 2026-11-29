@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prénom Nom – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F4F8; --surface:#FFFFFF; --ink:#1B1F3B; --muted:#5A6078; --line:#D9DCE8;
+  --accent:#4A3FD1; --on-accent:#FFFFFF; --accent-soft:#E6E4FA; --mint:#D5EEE2; --dot:#2E9E74;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12142A; --surface:#1B1E3A; --ink:#ECEEFA; --muted:#A3A8C6; --line:#2E3256;
+    --accent:#9D95FF; --on-accent:#12142A; --accent-soft:#2A2760; --mint:#1F3B33; --dot:#5CD3A6; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12142A; --surface:#1B1E3A; --ink:#ECEEFA; --muted:#A3A8C6; --line:#2E3256;
+  --accent:#9D95FF; --on-accent:#12142A; --accent-soft:#2A2760; --mint:#1F3B33; --dot:#5CD3A6; color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.bar{max-width:1080px;margin:0 auto;padding:.8rem clamp(1.25rem,4vw,2rem);display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.logo{font:800 1.15rem var(--head);text-decoration:none;color:var(--ink);margin-right:auto}
+.bar a.l{color:var(--muted);text-decoration:none;font-weight:600;font-size:.97rem}
+.bar a.l:hover{color:var(--accent)}
+.btn{display:inline-block;font:600 1rem var(--body);background:var(--accent);color:var(--on-accent);border-radius:8px;padding:.65rem 1.1rem;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.page{max-width:1080px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2rem)}
+.hero{padding:clamp(3rem,9vw,6.5rem) 0 3rem}
+.badge{display:inline-flex;align-items:center;gap:.55rem;background:var(--mint);border-radius:999px;padding:.3rem .9rem;font-weight:600;font-size:.95rem;margin-bottom:1.5rem}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+h1{font:800 clamp(2.8rem,8.5vw,6rem)/.98 var(--head);letter-spacing:-.035em;margin:0 0 1.5rem}
+h1 span{display:block;color:var(--accent)}
+.lead{font-size:1.3rem;line-height:1.55;max-width:56ch;margin:0 0 2rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.7rem,4vw,2.3rem)/1.1 var(--head);letter-spacing:-.015em;margin:0 0 1.25rem}
+h3{font:700 1.15rem var(--head);margin:0 0 .5rem}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem}
+.stats{display:grid;gap:1rem;margin:2rem 0 0;grid-template-columns:repeat(3,1fr)}
+.stat b{display:block;font:800 2.4rem/1 var(--head);color:var(--accent)}
+.stat span{color:var(--muted);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.5rem;padding:0;list-style:none}
+.chips li{background:var(--accent-soft);border-radius:999px;padding:.2rem .8rem;font-size:.95rem}
+.chips.mint li{background:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.25rem}
+.card p{margin:.2rem 0 0;color:var(--muted)}
+.tag{display:inline-block;font-weight:600;font-size:.85rem;background:var(--accent-soft);border-radius:6px;padding:.05rem .5rem;margin-bottom:.6rem}
+.feature{background:var(--accent);color:var(--on-accent);border-radius:16px;padding:clamp(1.5rem,4vw,2.5rem)}
+.feature h2{color:inherit}
+.feature p{max-width:62ch}
+.feature .chips li{background:rgba(255,255,255,.18);color:inherit}
+.tl{list-style:none;margin:0;padding:0 0 0 1.5rem;border-left:2px solid var(--line)}
+.tl li{position:relative;margin-bottom:1.5rem}
+.tl li::before{content:"";position:absolute;left:calc(-1.5rem - 7px);top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.tl li.now::before{background:var(--dot)}
+.when{font-weight:600;color:var(--muted);font-size:.95rem}
+.tl p{margin:0;color:var(--muted)}
+.contact a.big{font:700 clamp(1.3rem,4vw,2rem) var(--head);word-break:break-word}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:760px){.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.bar a.l{display:none}}
+#pfOpen{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#pfPanel{position:fixed;right:1rem;bottom:calc(4.5rem + env(safe-area-inset-bottom,0px));z-index:20;width:min(310px,calc(100vw - 2rem));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:1.1rem;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+#pfPanel[hidden]{display:none}
+#pfPanel label{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin:.6rem 0;font-weight:600;font-size:.95rem}
+#pfPanel input[type=color]{width:56px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:none;cursor:pointer}
+#pfPanel input[type=file]{max-width:150px;font-size:.8rem}
+.presets{display:flex;gap:.5rem;margin:.5rem 0 .75rem}
+.presets button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}
+.note{color:var(--muted);font-size:.85rem;margin:.6rem 0 0}
+@media print{#pfOpen,#pfPanel{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="bar">
+  <a class="logo" href="#">PRÉNOM NOM</a>
+  <a class="l" href="#impact">Valeur ajoutée</a>
+  <a class="l" href="#skills">Compétences</a>
+  <a class="l" href="#projects">Projets</a>
+  <a class="l" href="#parcours">Parcours</a>
+  <a class="btn" href="#contact">Me contacter</a>
+</div></nav>
+
+<div class="page">
+<header class="hero">
+  <div class="badge"><i></i>Disponible pour une alternance · Ton domaine</div>
+  <h1>Prénom Nom <span>Ta phrase d’accroche.</span></h1>
+  <p class="lead">Étudiant·e en <strong>ta formation actuelle</strong>. Explique en deux phrases ce que tu sais faire et l’impact que tu apportes aux entreprises.</p>
+  <div class="row">
+    <a class="btn" href="#contact">Discuter d’une opportunité</a>
+    <button class="btn alt" type="button" onclick="window.print()">Télécharger mon CV</button>
+    <a class="btn alt" href="#">GitHub</a>
+    <a class="btn alt" href="#">LinkedIn</a>
+  </div>
+</header>
+
+<section id="impact">
+  <div class="two">
+    <div>
+      <h2>Pourquoi me recruter ?</h2>
+      <p>Un paragraphe sur ta valeur ajoutée : ce qui te distingue au-delà de la technique, ta façon de travailler, les problèmes que tu sais résoudre.</p>
+      <div class="stats">
+        <div class="stat"><b>360°</b><span>Ton atout 1</span></div>
+        <div class="stat"><b>100 %</b><span>Ton atout 2</span></div>
+        <div class="stat"><b>+3</b><span>Ton atout 3</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Atouts humains</h3>
+      <ul class="chips"><li>Esprit analytique</li><li>Autonomie</li><li>Créativité</li><li>Adaptabilité</li></ul>
+      <h3>Langues</h3>
+      <ul class="chips mint"><li>Français, langue maternelle</li><li>Anglais, niveau B2</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Mes compétences</h2>
+  <div class="grid">
+    <div class="card"><h3>Domaine 1</h3><p>Technologies ou savoir-faire de cette catégorie.</p></div>
+    <div class="card"><h3>Domaine 2</h3><p>Outils et logiciels que tu maîtrises.</p></div>
+    <div class="card"><h3>Domaine 3</h3><p>Autre catégorie de compétences.</p></div>
+    <div class="card"><h3>Domaine 4</h3><p>Compétences complémentaires.</p></div>
+  </div>
+</section>
+
+<section id="featured">
+  <div class="feature">
+    <h2>Mon projet phare</h2>
+    <p>Décris ton projet le plus ambitieux : le problème, ta solution et le résultat visé.</p>
+    <ul class="chips"><li>Technologie A</li><li>Méthode B</li><li>Outil C</li></ul>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Expériences et projets</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Catégorie</span><h3>Titre du projet ou de l’expérience 1</h3><p>Ce que tu as fait, avec quels outils, pour quel résultat.</p></div>
+    <div class="card"><span class="tag">Catégorie</span><h3>Titre du projet ou de l’expérience 2</h3><p>Ce que tu as fait, avec quels outils, pour quel résultat.</p></div>
+    <div class="card"><span class="tag">Catégorie</span><h3>Titre du projet ou de l’expérience 3</h3><p>Ce que tu as fait, avec quels outils, pour quel résultat.</p></div>
+  </div>
+</section>
+
+<section id="parcours">
+  <h2>Parcours académique</h2>
+  <ol class="tl">
+    <li class="now"><span class="when">En cours</span><h3>Diplôme actuel</h3><p>École, Ville</p></li>
+    <li><span class="when">2024 – 2025</span><h3>Diplôme précédent</h3><p>École, Ville</p></li>
+    <li><span class="when">2023 – 2024</span><h3>Première formation</h3><p>École, Ville</p></li>
+  </ol>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contactez-moi</h2>
+  <p>À la recherche d’une alternance en Île-de-France. Parlons de ce que je peux apporter à vos projets.</p>
+  <p><a class="big" href="mailto:prenom.nom@email.fr">prenom.nom@email.fr</a></p>
+  <p>06 00 00 00 00 · <a href="#">LinkedIn</a> · <a href="#">GitHub</a></p>
+</section>
+
+<footer>© 2026 Prénom Nom</footer>
+</div>
+<button class="btn" id="pfOpen" type="button" aria-expanded="false" aria-controls="pfPanel">🎨 Personnaliser</button>
+<div id="pfPanel" role="dialog" aria-label="Personnaliser les couleurs et le fond" hidden>
+  <h3>Personnaliser</h3>
+  <div class="presets" id="pfPresets"></div>
+  <label>Couleur principale <input type="color" id="pfAccent" value="#4A3FD1"></label>
+  <label>Couleur du fond <input type="color" id="pfBg" value="#F3F4F8"></label>
+  <label>Image de fond <input type="file" id="pfImg" accept="image/*"></label>
+  <div class="row"><button class="btn alt" type="button" id="pfNoImg">Retirer l’image</button><button class="btn alt" type="button" id="pfReset">Réinitialiser</button></div>
+  <p class="note">Tes choix sont gardés sur cet appareil.</p>
+</div>
+<script>
+(function(){
+ var r=document.documentElement,KEY='pf-theme',s={};
+ try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){s={}}
+ var $=function(i){return document.getElementById(i)};
+ function lum(h){var n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+ function set(k,v){r.style.setProperty(k,v)}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+ function apply(){
+  ['--bg','--ink','--muted','--surface','--line','--mint','--accent','--on-accent','--accent-soft'].forEach(function(k){r.style.removeProperty(k)});
+  if(s.bg){var d=lum(s.bg)<.4;
+   set('--bg',s.bg);set('--ink',d?'#ECEEFA':'#1B1F3B');set('--muted',d?'#A3A8C6':'#5A6078');
+   set('--surface',d?'color-mix(in srgb, '+s.bg+' 88%, #fff)':'#FFFFFF');
+   set('--line','color-mix(in srgb, var(--ink) 15%, var(--bg))');
+   set('--mint','color-mix(in srgb, #2E9E74 '+(d?'28':'22')+'%, var(--bg))');
+   r.style.colorScheme=d?'dark':'light';}
+  if(s.accent){set('--accent',s.accent);set('--on-accent',lum(s.accent)>.45?'#1B1F3B':'#FFFFFF');
+   set('--accent-soft','color-mix(in srgb, '+s.accent+' 18%, var(--bg))');}
+  var b=document.body.style;
+  if(s.img){b.backgroundImage='url('+s.img+')';b.backgroundSize='cover';b.backgroundAttachment='fixed';b.backgroundPosition='center'}
+  else{b.backgroundImage=''}
+  if(s.accent)$('pfAccent').value=s.accent;
+  if(s.bg)$('pfBg').value=s.bg;
+ }
+ var P=[['#4A3FD1','#F3F4F8'],['#0E7C86','#EEF6F6'],['#2E7D32','#F1F6EE'],['#C2185B','#FAF1F5'],['#9D95FF','#12142A']];
+ P.forEach(function(p){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Palette '+p[0]);
+  b.style.background='linear-gradient(135deg,'+p[0]+' 50%,'+p[1]+' 50%)';
+  b.onclick=function(){s.accent=p[0];s.bg=p[1];apply();save()};$('pfPresets').appendChild(b)});
+ $('pfAccent').oninput=function(e){s.accent=e.target.value;apply();save()};
+ $('pfBg').oninput=function(e){s.bg=e.target.value;apply();save()};
+ $('pfImg').onchange=function(e){var f=e.target.files[0];if(!f)return;
+  var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){
+   var m=1600,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+   c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   s.img=c.toDataURL('image/jpeg',.7);apply();save()};im.src=fr.result};fr.readAsDataURL(f)};
+ $('pfNoImg').onclick=function(){delete s.img;$('pfImg').value='';apply();save()};
+ $('pfReset').onclick=function(){s={};$('pfImg').value='';apply();try{localStorage.removeItem(KEY)}catch(e){}$('pfAccent').value='#4A3FD1';$('pfBg').value='#F3F4F8'};
+ $('pfOpen').onclick=function(){var h=$('pfPanel').hidden;$('pfPanel').hidden=!h;this.setAttribute('aria-expanded',String(h))};
+ apply();
+})();
+</script>
+</body>
+</html>
